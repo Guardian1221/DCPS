@@ -1,0 +1,7 @@
+-- Задача 12: привязка Lua (модуль fast поверх libfast)
+local fast = require("fast")
+print("rnd x3:", fast.rnd(), fast.rnd(), fast.rnd())
+print("sum:", fast.sum({1.5, 2.5, 3}))
+print("rsqrt(16):", fast.rsqrt(16))
+local s = fast.smooth({1, 2, 3, 4}, 0.5)
+print("smooth:", table.concat(s, " "))
