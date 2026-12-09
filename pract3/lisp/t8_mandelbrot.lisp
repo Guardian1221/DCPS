@@ -1,0 +1,26 @@
+; Задание 8: множество Мандельброта текстовой графикой
+(define W 70)
+(define H 24)
+(define chars (array 46 44 58 59 111 79 56 35 64))   ; коды символов . , : ; o O 8 # @
+(define MAXIT 40)
+
+(define (iterations cr ci)
+  (define zr 0.0)
+  (define zi 0.0)
+  (define n 0)
+  (while (and (< n MAXIT) (<= (+ (* zr zr) (* zi zi)) 4.0))
+    (define t (+ (- (* zr zr) (* zi zi)) cr))
+    (set! zi (+ (* 2.0 zr zi) ci))
+    (set! zr t)
+    (set! n (+ n 1)))
+  n)
+
+(for (y 0 H)
+  (for (x 0 W)
+    (define cr (+ -2.2 (* x (/ 3.4 W))))
+    (define ci (- 1.2 (* y (/ 2.4 H))))
+    (define n (iterations cr ci))
+    (if (= n MAXIT)
+        (print-char 32)
+        (print-char (array-ref chars (mod n 9)))))
+  (newline))

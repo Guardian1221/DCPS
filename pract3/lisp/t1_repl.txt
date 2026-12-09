@@ -1,0 +1,13 @@
+(+ 1 2 3)
+(define (square x) (* x x))
+(square 12)
+(define (fact n)
+  (if (< n 2)
+      1
+      (* n (fact (- n 1)))))
+(fact 10)
+'(a b c)
+(car '(a b c))
+(undefined-name)
+(/ 1 0)
+(exit)
