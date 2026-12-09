@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сумма чисел на WebAssembly</title>
+</head>
+<body>
+<h1>Сумма вводимых чисел (WebAssembly)</h1>
+<p>Нажмите кнопку и вводите числа; ввод заканчивается нулём.</p>
+<button id="start">Запустить</button>
+<script>
+const wasmBase64 = "AGFzbQEAAAABDANgAAF/YAF/AGAAAAIaAgNlbnYGcHJvbXB0AAADZW52BWFsZXJ0AAEDAgECBAUBcAEBAQUDAQACBggBfwFBgIgECwcQAgZtZW1vcnkCAANydW4AAgomASQBAn9BACEAA0AQgICAgAAiASAAaiEAIAENAAsgABCBgICAAAsAQQRuYW1lAAkIc3VtLndhc20BGwMACWpzX3Byb21wdAEIanNfYWxlcnQCA3J1bgcSAQAPX19zdGFja19wb2ludGVyADgJcHJvZHVjZXJzAQxwcm9jZXNzZWQtYnkBDFVidW50dSBjbGFuZxEyMS4xLjggKDZ1YnVudHUxKQCUAQ90YXJnZXRfZmVhdHVyZXMIKwtidWxrLW1lbW9yeSsPYnVsay1tZW1vcnktb3B0KxZjYWxsLWluZGlyZWN0LW92ZXJsb25nKwptdWx0aXZhbHVlKw9tdXRhYmxlLWdsb2JhbHMrE25vbnRyYXBwaW5nLWZwdG9pbnQrD3JlZmVyZW5jZS10eXBlcysIc2lnbi1leHQ=";
+const bytes = Uint8Array.from(atob(wasmBase64), c => c.charCodeAt(0));
+
+const imports = {
+  env: {
+    prompt: () => {
+      const s = window.prompt("Введите число (0 - конец ввода):");
+      const n = parseInt(s, 10);
+      return Number.isNaN(n) ? 0 : n;
+    },
+    alert: (n) => window.alert("Сумма: " + n)
+  }
+};
+
+WebAssembly.instantiate(bytes, imports).then(({ instance }) => {
+  document.getElementById("start").onclick = () => instance.exports.run();
+});
+</script>
+</body>
+</html>
