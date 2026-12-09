@@ -1,0 +1,24 @@
+{
+  "memory": [
+    {
+      "address": 1000,
+      "value": 1
+    },
+    {
+      "address": 1001,
+      "value": 1
+    },
+    {
+      "address": 1002,
+      "value": 1
+    },
+    {
+      "address": 1003,
+      "value": 1
+    },
+    {
+      "address": 1004,
+      "value": 1
+    }
+  ]
+}

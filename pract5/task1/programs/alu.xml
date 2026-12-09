@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<memory>
+  <cell address="2000">7</cell>
+  <cell address="2001">0</cell>
+  <cell address="2002">12345</cell>
+</memory>

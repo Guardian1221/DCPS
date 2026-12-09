@@ -1,0 +1,13 @@
+op,arg
+ldc,-9
+wr,300
+sgn,300
+wr,301
+ldc,0
+wr,302
+sgn,302
+wr,303
+ldc,55
+wr,304
+sgn,304
+wr,305

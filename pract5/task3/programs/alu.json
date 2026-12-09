@@ -1,0 +1,28 @@
+{
+  "memory": [
+    {
+      "address": 300,
+      "value": -9
+    },
+    {
+      "address": 301,
+      "value": -1
+    },
+    {
+      "address": 302,
+      "value": 0
+    },
+    {
+      "address": 303,
+      "value": 0
+    },
+    {
+      "address": 304,
+      "value": 55
+    },
+    {
+      "address": 305,
+      "value": 1
+    }
+  ]
+}

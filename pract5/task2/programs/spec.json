@@ -1,0 +1,6 @@
+{"program": [
+  {"op": "ldc", "value": 38},
+  {"op": "rd",  "addr": 309},
+  {"op": "wr"},
+  {"op": "pow", "b": 180, "c": 1}
+]}
